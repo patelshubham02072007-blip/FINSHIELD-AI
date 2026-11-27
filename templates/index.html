@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FINSHIELD AI | Financial Threat Intelligence</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">F</div><div><b>FINSHIELD AI</b><small>THREAT INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-page="overview">▦ <span>Command Center</span></button>
+    <button class="nav" data-page="scanner">⌕ <span>Smart Scam Scanner</span></button>
+    <button class="nav" data-page="dna">◎ <span>Scam DNA Explorer</span></button>
+    <button class="nav" data-page="payment">◈ <span>Payment Trust Firewall</span></button>
+    <button class="nav" data-page="counterfactual">⟲ <span>Counterfactual Lab</span></button>
+    <button class="nav" data-page="evidence">▤ <span>Evidence Vault</span></button>
+    <button class="nav" data-page="identity">✓ <span>Identity Review</span></button>
+    <button class="nav" data-page="journey">⇢ <span>Scam Journey Guide</span></button>
+    <button class="nav" data-page="rescue">▣ <span>Victim Rescue</span></button>
+    <button class="nav" data-page="sources">⌂ <span>Official Help & Sources</span></button>
+    <button class="nav" data-page="research">⌘ <span>Research Lab</span></button>
+    <div class="sidebar-bottom"><span class="pulse"></span> Local prototype mode<small>No live bank connection</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">FINANCIAL SECURITY WORKSPACE</div><h1 id="pageTitle">Command Center</h1></div>
+      <div class="top-right"><span class="mode-pill">● DEMO ENVIRONMENT</span><div class="avatar">FS</div></div>
+    </header>
+
+    <div class="notice"><b>Prototype notice</b> All dashboard cases are simulated. Risk scores are rule-based demonstrations, not verified fraud findings or calibrated probabilities.</div>
+
+    <section class="page show" id="overview">
+      <div class="welcome"><div><div class="eyebrow">THREAT OVERVIEW / LOCAL WORKSPACE</div><h2>See the signals. Connect the evidence.</h2><p>One workspace to review suspicious financial activity and understand the warning signs.</p></div><button class="primary" onclick="showPage('scanner')">＋ Analyse content</button></div>
+      <div class="stats">
+        <div class="stat"><span>Total demo cases</span><strong id="totalCases">—</strong><small>Simulated scenarios</small></div>
+        <div class="stat"><span>High-risk patterns</span><strong id="highRisk">—</strong><small>Rule-based classification</small></div>
+        <div class="stat"><span>Medium-risk patterns</span><strong id="mediumRisk">—</strong><small>Needs independent review</small></div>
+        <div class="stat"><span>Evidence records</span><strong id="evidenceCount">—</strong><small>Locally stored items</small></div>
+      </div>
+      <div class="grid two">
+        <div class="panel"><div class="panel-head"><div><h3>Recent threat cases</h3><p>Fictional scenarios for demonstration</p></div><button class="text-btn" onclick="showPage('research')">View all →</button></div><div id="recentCases" class="case-list"></div></div>
+        <div class="panel accent-panel"><div class="eyebrow">CORE INTELLIGENCE</div><h3>From isolated signals to connected context</h3><p>FINSHIELD AI is designed to connect suspicious links, identities, messages and payment indicators into a more understandable investigation workflow.</p><div class="mini-flow"><span>INPUT</span><i>→</i><span>ANALYSE</span><i>→</i><span>CONNECT</span><i>→</i><span>GUIDE</span></div><button class="secondary" onclick="showPage('dna')">Explore Scam DNA</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="scanner">
+      <div class="section-intro"><div class="eyebrow">CONTENT ANALYSIS</div><h2>Smart Scam Scanner</h2><p>Review a suspicious message, URL or financial claim. The prototype explains which rules were triggered.</p></div>
+      <div class="grid two scanner-grid">
+        <div class="panel"><label>Content type</label><select id="scanKind"><option value="message">Message / investment offer</option><option value="url">Website URL</option><option value="identity">Financial identity claim</option><option value="payment">Payment request</option></select><label class="mt">Paste content to analyse</label><textarea id="scanText" rows="8" placeholder="Example: Guaranteed 30% monthly returns. Act now and send funds to this personal account..."></textarea><div class="sample-row"><button class="text-btn" onclick="loadSample()">Load demo example</button><button class="primary" onclick="runScan()">Analyse content</button></div></div>
+        <div class="panel result-panel" id="scanResult"><div class="empty-state"><div class="empty-icon">⌕</div><h3>Analysis will appear here</h3><p>Submit content to see the risk level, matched warning signs and recommended next steps.</p></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="dna">
+      <div class="section-intro"><div class="eyebrow">RELATIONSHIP INTELLIGENCE</div><h2>Scam DNA Explorer</h2><p>Explore how indicators are associated with simulated cases. A relationship is an investigative lead, not proof of common ownership or criminal activity.</p></div>
+      <div class="panel"><div class="panel-head"><div><h3>Connected evidence map</h3><p>Case-to-indicator relationships from the local demo dataset</p></div><span class="tag">SIMULATED DATA</span></div><div id="graphCanvas" class="graph-canvas"></div><div class="legend"><span><i class="dot case-dot"></i> Case</span><span><i class="dot indicator-dot"></i> Indicator</span><span>Lines = associated in simulated case</span></div></div>
+    </section>
+
+    <section class="page" id="payment">
+      <div class="section-intro"><div class="eyebrow">PRE-PAYMENT DECISION SUPPORT</div><h2>Payment Trust Firewall</h2><p>Use this checklist before sending money. It does not connect to or block real transactions.</p></div>
+      <div class="grid two">
+        <div class="panel"><h3>Payment safety review</h3><label>Who receives the payment?</label><select id="recipient"><option value="verified">Recipient independently verified</option><option value="unknown" selected>Recipient not independently verified</option><option value="mismatch">Recipient name does not match the organisation</option></select><label class="mt">How did the request arrive?</label><select id="requestChannel"><option>Official app or known channel</option><option selected>WhatsApp / Telegram / social media</option><option>Unexpected call or message</option></select><label class="mt">Is there pressure to pay?</label><select id="pressure"><option value="no">No unusual pressure</option><option value="yes" selected>Urgent / limited-time pressure</option></select><button class="primary full mt" onclick="paymentReview()">Review payment risk</button></div>
+        <div class="panel result-panel" id="paymentResult"><div class="empty-state"><div class="empty-icon">◈</div><h3>Check before you transfer</h3><p>Review recipient identity and payment context before proceeding.</p></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="counterfactual">
+      <div class="section-intro"><div class="eyebrow">EXPLAINABLE SCENARIO TESTING</div><h2>Counterfactual Risk Simulator</h2><p>Change the evidence and compare an illustrative score. This is a research demonstration, not a calibrated probability model.</p></div>
+      <div class="grid two">
+        <div class="panel"><label>Starting scenario risk score</label><div class="range-line"><input type="range" id="baseScore" min="10" max="90" value="68" oninput="document.getElementById('baseVal').textContent=this.value"><b id="baseVal">68</b></div><div class="check-list"><label><input type="checkbox" value="identity"> Advisor identity independently verified</label><label><input type="checkbox" value="recipient"> Payment recipient independently verified</label><label><input type="checkbox" value="url"> URL has an additional suspicious indicator</label><label><input type="checkbox" value="guarantee"> Guaranteed-return claim is present</label><label><input type="checkbox" value="pressure"> High-pressure request is present</label></div><button class="primary full mt" onclick="simulateRisk()">Compare scenario</button></div>
+        <div class="panel result-panel" id="simResult"><div class="empty-state"><div class="empty-icon">⟲</div><h3>Test a different scenario</h3><p>Select evidence changes to see how the illustrative score moves.</p></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="evidence">
+      <div class="section-intro"><div class="eyebrow">INCIDENT RECORDS</div><h2>Evidence Vault</h2><p>Store a short local note about evidence. A SHA-256 hash helps identify changes to the stored text; it does not prove the original source is authentic.</p></div>
+      <div class="grid two"><div class="panel"><h3>Add an evidence record</h3><label>Evidence type</label><select id="evidenceType"><option>Message</option><option>URL</option><option>Screenshot description</option><option>Payment reference note</option><option>Other</option></select><label class="mt">Description / note</label><textarea id="evidenceDesc" rows="5" placeholder="Describe what you received. Do not enter passwords, OTPs, UPI PINs or full card details."></textarea><button class="primary full mt" onclick="saveEvidence()">Save local record</button><div id="evidenceFeedback"></div></div><div class="panel"><div class="panel-head"><h3>Saved records</h3><button class="text-btn" onclick="loadEvidence()">Refresh</button></div><div id="evidenceList" class="case-list"></div></div></div>
+    </section>
+
+    <section class="page" id="identity">
+      <div class="section-intro"><div class="eyebrow">FINANCIAL IDENTITY CHECKLIST</div><h2>Identity Review</h2><p>Record checks you have personally completed using independent official sources. This tool does not query a regulator or authenticate an advisor automatically.</p></div>
+      <div class="panel"><h3>Verification checklist</h3><div class="check-list">
+        <label><input type="checkbox" id="idRegistration"> Registration checked on the relevant official regulator register</label>
+        <label><input type="checkbox" id="idDomain"> Website domain independently matched to the organisation</label>
+        <label><input type="checkbox" id="idContact"> Contact details matched from an independently found official source</label>
+        <label><input type="checkbox" id="idPayment"> Beneficiary name matched to the claimed legal entity</label>
+        <label><input type="checkbox" id="idIndependent"> Claim checked using a source not supplied by the requester</label>
+      </div><button class="primary mt" onclick="identityReview()">Create verification review</button><div id="identityResult" class="result-panel mt"></div></div>
+    </section>
+
+    <section class="page" id="journey">
+      <div class="section-intro"><div class="eyebrow">ATTACK-PATTERN AWARENESS</div><h2>Scam Journey Guide</h2><p>Illustrative stages often seen in investment scam approaches. A stage is a warning context, not proof that a particular person is a criminal.</p></div>
+      <div class="panel"><div class="journey-steps">
+        <div class="finding"><b>1 · Attraction</b><p>Ad, social post or message promises unusually high or guaranteed returns.</p></div>
+        <div class="finding"><b>2 · Migration</b><p>Conversation moves to a private WhatsApp, Telegram or other channel.</p></div>
+        <div class="finding"><b>3 · Impersonation</b><p>Person claims to be an advisor, broker, employee or public figure. Verify independently.</p></div>
+        <div class="finding"><b>4 · Trust building</b><p>Fake dashboard, testimonials or small early payout may be used to build confidence.</p></div>
+        <div class="finding"><b>5 · Payment pressure</b><p>Requests for deposits, taxes, unlock fees or transfers to a mismatched beneficiary.</p></div>
+        <div class="finding"><b>6 · Repeat extraction</b><p>More money is demanded to withdraw or recover funds. Stop payments and preserve evidence.</p></div>
+      </div><div class="recommend"><b>Safety action</b><p>Do not pay to unlock a withdrawal or recover money. In India, report suspected financial cyber fraud promptly at 1930 or cybercrime.gov.in.</p></div></div>
+    </section>
+
+    <section class="page" id="rescue">
+      <div class="section-intro"><div class="eyebrow">INCIDENT ORGANISATION</div><h2>Victim Rescue & Incident Record</h2><p>Prepare a local incident summary and preserve a record. This does not recover funds or submit a police complaint automatically.</p></div>
+      <div class="grid two"><div class="panel"><h3>Record an incident</h3>
+        <label>Name (optional)</label><input id="rescueName" maxlength="100" placeholder="Your name">
+        <label class="mt">Contact (optional)</label><input id="rescueContact" maxlength="120" placeholder="Safe contact detail">
+        <label class="mt">Incident date</label><input id="rescueDate" type="date">
+        <label class="mt">Approximate amount (optional)</label><input id="rescueAmount" maxlength="40" placeholder="e.g. INR 5,000">
+        <label class="mt">What happened?</label><textarea id="rescueDesc" rows="5" maxlength="4000" placeholder="Describe the sequence. Do not enter OTPs, UPI PINs, passwords or full card details."></textarea>
+        <button class="primary full mt" onclick="saveRescue()">Save incident locally</button><div id="rescueFeedback"></div></div>
+        <div class="panel"><h3>Saved incident records</h3><div id="rescueList" class="case-list"></div><div class="recommend mt"><b>If money has been transferred in India</b><p>Call 1930 immediately and use the official portal to report. Contact your bank through its official app/card/website number. Do not pay anyone promising guaranteed recovery.</p></div></div></div>
+    </section>
+
+    <section class="page" id="sources">
+      <div class="section-intro"><div class="eyebrow">OFFICIAL SUPPORT DIRECTORY</div><h2>Official Help & Sources</h2><p>Links are provided for manual checking and reporting. No live feed or automatic verification is connected in this prototype.</p></div>
+      <div class="panel"><div id="sourceList" class="source-grid"></div></div>
+    </section>
+
+    <section class="page" id="research">
+      <div class="section-intro"><div class="eyebrow">RESEARCH & VALIDATION</div><h2>Research Lab</h2><p>Review the seeded scenarios used to demonstrate the interface. These records are not real-world incident reports.</p></div>
+      <div class="panel"><div class="panel-head"><div><h3>Prototype evaluation set</h3><p>Labels and case descriptions are synthetic</p></div><span class="tag">5 DEMO CASES</span></div><div id="allCases" class="table-wrap"></div></div>
+      <div class="panel source-panel"><h3>Planned public data sources</h3><p>Potential sources for future research integration. No live feed is connected in this build.</p><div class="source-grid"><div><b>SEBI</b><small>Official intermediary verification and investor alerts</small></div><div><b>RBI</b><small>Financial fraud awareness and payment-system context</small></div><div><b>CERT-In</b><small>Cybersecurity advisories</small></div><div><b>URLhaus / PhishTank</b><small>URL threat intelligence, subject to their terms</small></div></div></div>
+    </section>
+
+    <footer>FINSHIELD AI · Student research prototype · Local demo data · Not a bank or regulatory service</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>

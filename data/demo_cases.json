@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Guaranteed-return investment group",
+    "category": "Investment scam pattern",
+    "status": "Simulated case",
+    "risk": 88,
+    "source": "Synthetic demonstration scenario",
+    "summary": "A fictional investment offer promises unusually high fixed returns and pressures users to move to a private messaging channel.",
+    "indicators": [
+      "guaranteed returns",
+      "private messaging",
+      "unverified advisor",
+      "individual payment recipient"
+    ],
+    "created_at": "2026-11-27",
+    "label": "SIMULATED"
+  },
+  {
+    "title": "Lookalike broker verification page",
+    "category": "Phishing / impersonation",
+    "status": "Simulated case",
+    "risk": 76,
+    "source": "Synthetic demonstration scenario",
+    "summary": "A fictional broker-themed URL uses urgent verification language and requests sensitive account information.",
+    "indicators": [
+      "lookalike URL",
+      "urgent verification",
+      "credential request"
+    ],
+    "created_at": "2026-11-26",
+    "label": "SIMULATED"
+  },
+  {
+    "title": "Fake trading app installation request",
+    "category": "Malicious app risk",
+    "status": "Simulated case",
+    "risk": 71,
+    "source": "Synthetic demonstration scenario",
+    "summary": "A fictional message asks the recipient to install an APK from an unknown source and enable screen sharing.",
+    "indicators": [
+      "unknown APK",
+      "remote access",
+      "screen sharing"
+    ],
+    "created_at": "2026-11-25",
+    "label": "SIMULATED"
+  },
+  {
+    "title": "Unverified investment advisor profile",
+    "category": "Identity verification",
+    "status": "Needs independent verification",
+    "risk": 54,
+    "source": "Synthetic demonstration scenario",
+    "summary": "A fictional advisor profile claims regulatory registration but provides no independently verified reference.",
+    "indicators": [
+      "registration claim",
+      "unverified identity",
+      "investment advice"
+    ],
+    "created_at": "2026-11-24",
+    "label": "SIMULATED"
+  },
+  {
+    "title": "Suspicious payment destination change",
+    "category": "Payment risk",
+    "status": "Simulated case",
+    "risk": 83,
+    "source": "Synthetic demonstration scenario",
+    "summary": "A fictional seller changes the payment destination at the last moment and requests payment to a personal account.",
+    "indicators": [
+      "recipient mismatch",
+      "payment urgency",
+      "personal account"
+    ],
+    "created_at": "2026-11-23",
+    "label": "SIMULATED"
+  }
+]
